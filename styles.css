@@ -82,6 +82,13 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); ou
 .btn-primary:hover { filter: brightness(1.08); background: linear-gradient(135deg, var(--accent), var(--accent-2)); border-color: transparent; }
 .btn-icon { width: 32px; padding: 0; }
 .btn.active { background: var(--accent-soft); border-color: rgba(255, 143, 107, .5); color: var(--accent); }
+.btn-plugin {
+  text-decoration: none;
+  border-color: rgba(255, 143, 107, .48);
+  background: rgba(255, 143, 107, .1);
+  color: #ffb494;
+}
+.btn-plugin:hover { background: rgba(255, 143, 107, .2); border-color: var(--accent); color: #ffd0b6; }
 
 /* ---------- 工作区 ---------- */
 .workspace { flex: 1; min-height: 0; display: flex; position: relative; }
@@ -183,6 +190,26 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); ou
 .panel-body::-webkit-scrollbar-thumb { background: #2b3245; border-radius: 99px; }
 
 .group { padding: 16px 18px; border-bottom: 1px solid var(--line-soft); }
+.plugin-group { background: linear-gradient(160deg, rgba(255, 143, 107, .12), rgba(255, 106, 138, .03) 70%); }
+.plugin-head { display: flex; align-items: center; gap: 10px; }
+.plugin-head img { width: 40px; height: 40px; border-radius: 9px; flex: none; }
+.plugin-title { font-size: 14px; font-weight: 700; }
+.plugin-ver {
+  font-size: 10px; font-weight: 600; color: var(--accent);
+  border: 1px solid rgba(255,143,107,.4); border-radius: 5px; padding: 1px 5px;
+  vertical-align: 2px; margin-left: 3px;
+}
+.plugin-tag { font-size: 11px; color: var(--text-faint); margin-top: 3px; }
+.plugin-desc { margin: 10px 0 12px; font-size: 11px; line-height: 1.6; color: var(--text-dim); }
+.plugin-download {
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  height: 32px; border-radius: 8px; text-decoration: none;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  color: #1a0d14; font-size: 12px; font-weight: 700;
+  transition: filter .15s;
+}
+.plugin-download svg { width: 15px; height: 15px; }
+.plugin-download:hover { filter: brightness(1.09); }
 .group-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
 .group-head h3 {
   margin: 0; font-size: 11px; font-weight: 700; letter-spacing: 1.2px;

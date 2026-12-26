@@ -761,6 +761,10 @@
       $('#btnTogglePanel').classList.remove('active');
     }
 
+    $$('.btn-plugin, .plugin-download').forEach((a) => {
+      a.addEventListener('click', () => showToast('正在下载 Pick 插件 ZIP'));
+    });
+
     const sample = new Image();
     sample.onload = () => {
       addImage(sample, 'sample.svg', 'assets/sample.svg', 0, false, true);

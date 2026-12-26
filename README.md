@@ -15,6 +15,7 @@
 - **撤销 / 重做**：Ctrl+Z / Ctrl+Shift+Z，连续操作自动合并为一步。
 - **导出**：按当前缩放、旋转、翻转与滤镜效果导出 PNG。
 - **全屏 + 快捷键**：按 `?` 查看完整快捷键列表。
+- **插件分享**：页面展示 Pick 浏览器插件（v1.0.0），可通过顶栏「Pick 插件」按钮或画布左上角卡片下载 ZIP。
 
 ## 本地运行
 
@@ -67,7 +68,10 @@ LumaLens/
 ├── app.js                      # 全部交互逻辑（无第三方依赖）
 ├── assets/
 │   ├── sample.svg              # 内置示例图片
-│   └── favicon.svg             # 站点图标
+│   ├── favicon.svg             # 站点图标
+│   └── pick-icon.png           # Pick 插件图标
+├── downloads/
+│   └── Pick.zip                # Pick 浏览器插件安装包（v1.0.0）
 ├── .nojekyll                   # 禁用 Jekyll，确保静态文件原样发布
 ├── .github/workflows/deploy.yml # GitHub Pages 自动部署
 └── README.md
