@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1026"/>
+      <stop offset="45%" stop-color="#1a2350"/>
+      <stop offset="100%" stop-color="#3c1f4d"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffcf8b" stop-opacity="0.95"/>
+      <stop offset="45%" stop-color="#ff8a6b" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#ff6a8a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffe6a7"/>
+      <stop offset="55%" stop-color="#ff9a6c"/>
+      <stop offset="100%" stop-color="#f15b8a"/>
+    </linearGradient>
+    <linearGradient id="ridge1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3b3b7a"/>
+      <stop offset="100%" stop-color="#171a3a"/>
+    </linearGradient>
+    <linearGradient id="ridge2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1d2248"/>
+      <stop offset="100%" stop-color="#0b0e22"/>
+    </linearGradient>
+    <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#262a5c"/>
+      <stop offset="100%" stop-color="#0a0c1c"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#ffffff" stroke-opacity="0.045" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="800" fill="url(#sky)"/>
+  <rect width="1200" height="800" fill="url(#grid)"/>
+
+  <!-- stars -->
+  <g fill="#ffffff">
+    <circle cx="112" cy="88" r="1.6" opacity="0.8"/><circle cx="238" cy="152" r="1.1" opacity="0.6"/>
+    <circle cx="345" cy="62" r="2.0" opacity="0.9"/><circle cx="470" cy="118" r="1.2" opacity="0.5"/>
+    <circle cx="690" cy="74" r="1.8" opacity="0.85"/><circle cx="804" cy="140" r="1.0" opacity="0.6"/>
+    <circle cx="945" cy="68" r="2.2" opacity="0.9"/><circle cx="1080" cy="124" r="1.3" opacity="0.7"/>
+    <circle cx="160" cy="240" r="1.2" opacity="0.55"/><circle cx="1028" cy="228" r="1.4" opacity="0.65"/>
+    <circle cx="560" cy="48" r="1.0" opacity="0.5"/><circle cx="1150" cy="52" r="1.7" opacity="0.75"/>
+  </g>
+
+  <!-- atmospheric glow and sun -->
+  <circle cx="600" cy="340" r="330" fill="url(#glow)"/>
+  <circle cx="600" cy="340" r="136" fill="url(#sun)"/>
+  <g stroke="#0b1026" stroke-opacity="0.35" stroke-width="7">
+    <line x1="440" y1="375" x2="760" y2="375"/>
+    <line x1="440" y1="400" x2="760" y2="400"/>
+    <line x1="440" y1="425" x2="760" y2="425"/>
+    <line x1="440" y1="448" x2="760" y2="448"/>
+  </g>
+
+  <!-- rings -->
+  <ellipse cx="600" cy="340" rx="255" ry="255" fill="none" stroke="#ffd7a8" stroke-opacity="0.22" stroke-width="1.5"/>
+  <ellipse cx="600" cy="340" rx="310" ry="310" fill="none" stroke="#9fb8ff" stroke-opacity="0.14" stroke-width="1" stroke-dasharray="6 10"/>
+
+  <!-- distant ridges -->
+  <path d="M0 520 L120 455 L230 498 L360 420 L470 486 L600 440 L730 492 L860 425 L990 490 L1110 448 L1200 500 L1200 800 L0 800 Z" fill="url(#ridge1)" opacity="0.9"/>
+  <path d="M0 585 L150 520 L280 570 L420 505 L540 560 L680 515 L820 572 L960 510 L1080 565 L1200 525 L1200 800 L0 800 Z" fill="url(#ridge2)"/>
+
+  <!-- reflective water -->
+  <rect x="0" y="610" width="1200" height="190" fill="url(#water)"/>
+  <g stroke="#ffb98a" stroke-linecap="round" opacity="0.5">
+    <line x1="520" y1="632" x2="680" y2="632" stroke-width="3"/>
+    <line x1="548" y1="652" x2="652" y2="652" stroke-width="2.5"/>
+    <line x1="500" y1="676" x2="700" y2="676" stroke-width="2"/>
+    <line x1="560" y1="702" x2="640" y2="702" stroke-width="1.6"/>
+    <line x1="530" y1="732" x2="670" y2="732" stroke-width="1.2"/>
+  </g>
+
+  <!-- palette swatches for color adjustments -->
+  <g transform="translate(64, 690)">
+    <rect x="0" y="0" width="36" height="36" rx="8" fill="#ff6a8a"/>
+    <rect x="46" y="0" width="36" height="36" rx="8" fill="#ffb86c"/>
+    <rect x="92" y="0" width="36" height="36" rx="8" fill="#ffe6a7"/>
+    <rect x="138" y="0" width="36" height="36" rx="8" fill="#7fd8be"/>
+    <rect x="184" y="0" width="36" height="36" rx="8" fill="#6aa7ff"/>
+    <rect x="230" y="0" width="36" height="36" rx="8" fill="#b08cff"/>
+  </g>
+
+  <!-- typography -->
+  <g font-family="Segoe UI, Helvetica, Arial, sans-serif" fill="#ffffff">
+    <text x="64" y="104" font-size="46" font-weight="700" letter-spacing="6">LUMA</text>
+    <text x="64" y="152" font-size="46" font-weight="300" letter-spacing="12" opacity="0.86">LENS</text>
+    <text x="66" y="190" font-size="13" letter-spacing="4" fill="#ffd7a8" opacity="0.8">SAMPLE IMAGE · 1200 × 800</text>
+    <text x="1136" y="752" text-anchor="end" font-size="13" letter-spacing="2" opacity="0.55">ZOOM · ROTATE · ADJUST</text>
+  </g>
+
+  <!-- fine detail target for zoom testing -->
+  <g transform="translate(1030, 120)" stroke="#ffffff" stroke-opacity="0.45" fill="none">
+    <circle r="38" stroke-width="1"/>
+    <circle r="24" stroke-width="1" stroke-dasharray="3 4"/>
+    <circle r="10" stroke-width="1"/>
+    <line x1="-48" y1="0" x2="48" y2="0" stroke-width="1"/>
+    <line x1="0" y1="-48" x2="0" y2="48" stroke-width="1"/>
+    <text x="0" y="62" text-anchor="middle" font-family="monospace" font-size="9" fill="#ffffff" opacity="0.6" stroke="none">DETAIL 400%</text>
+  </g>
+</svg>
