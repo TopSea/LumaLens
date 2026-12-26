@@ -782,6 +782,9 @@
 
   /* ---------- 初始化 ---------- */
   function init() {
+    window.__lumalensReady = true;
+    const loadErr = document.getElementById('loadError');
+    if (loadErr) loadErr.hidden = true;
     initTheme();
     buildFilterControls();
     buildPresets();
@@ -803,7 +806,7 @@
       if (remote && /^https?:\/\//i.test(remote)) loadUrl(remote, true);
     };
     sample.onerror = () => showToast('示例图片载入失败，请拖入本地图片');
-    sample.src = 'assets/sample.svg';
+    sample.src = 'assets/sample.svg?v=20261226b';
   }
 
   init();

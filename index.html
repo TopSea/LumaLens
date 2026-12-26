@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <meta name="description" content="LumaLens — 轻量、免构建的在线图片查看与调参工作台，支持缩放、旋转、拖动与实时滤镜。">
   <title>LumaLens · 图片查看与调参工作台</title>
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon.svg?v=20261226b" type="image/svg+xml">
   <script>
     // 尽早应用主题，避免加载时闪烁
     (() => {
@@ -19,7 +19,7 @@
       document.documentElement.dataset.themeMode = mode;
     })();
   </script>
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=20261226b">
 </head>
 <body>
   <div class="app" id="app">
@@ -127,7 +127,7 @@
           <section class="group plugin-group">
             <div class="plugin-card">
               <div class="plugin-head">
-                <img src="assets/pick-icon.png" alt="Pick 插件图标" width="40" height="40">
+                <img src="assets/pick-icon.png?v=20261226b" alt="Pick 插件图标" width="40" height="40">
                 <div>
                   <div class="plugin-title">Pick <span class="plugin-ver">v1.1.0</span></div>
                   <div class="plugin-tag">Chrome 扩展 · GitHub Release</div>
@@ -277,6 +277,21 @@
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="app.js" defer></script>
+
+  <div class="load-error" id="loadError" hidden>
+    <div class="load-error-card">
+      <div class="load-error-title">页面资源加载失败</div>
+      <p>网络波动可能导致脚本未能载入，请检查网络后重新加载。</p>
+      <button type="button" onclick="location.reload()">重新加载</button>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const show = () => { const el = document.getElementById('loadError'); if (el && !window.__lumalensReady) el.hidden = false; };
+      window.__lumalensFail = show;
+      setTimeout(show, 12000);
+    })();
+  </script>
+  <script src="app.js?v=20261226b" defer onerror="window.__lumalensFail && window.__lumalensFail()"></script>
 </body>
 </html>
