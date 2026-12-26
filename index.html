@@ -6,6 +6,19 @@
   <meta name="description" content="LumaLens — 轻量、免构建的在线图片查看与调参工作台，支持缩放、旋转、拖动与实时滤镜。">
   <title>LumaLens · 图片查看与调参工作台</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <script>
+    // 尽早应用主题，避免加载时闪烁
+    (() => {
+      let mode = 'auto';
+      try {
+        const saved = localStorage.getItem('lumalens-theme-mode');
+        if (saved === 'auto' || saved === 'light' || saved === 'dark') mode = saved;
+      } catch (e) {}
+      const dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.dataset.theme = mode === 'auto' ? (dark ? 'dark' : 'light') : mode;
+      document.documentElement.dataset.themeMode = mode;
+    })();
+  </script>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -52,6 +65,11 @@
           <svg viewBox="0 0 20 20" fill="none"><path d="M10 3v8m0 0 3-3m-3 3-3-3M4 13.5v1.8A1.7 1.7 0 0 0 5.7 17h8.6a1.7 1.7 0 0 0 1.7-1.7v-1.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
           <span class="hide-sm">Pick 插件</span>
         </a>
+        <button class="btn btn-icon" id="btnTheme" title="主题：跟随系统" aria-label="切换主题">
+          <svg class="icon-auto" viewBox="0 0 20 20" fill="none"><rect x="2.5" y="3.5" width="15" height="10.5" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M7 17h6M10 14v3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          <svg class="icon-light" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="3.4" stroke="currentColor" stroke-width="1.5"/><path d="M10 2.5v1.6M10 15.9v1.6M2.5 10h1.6M15.9 10h1.6M4.7 4.7l1.1 1.1M14.2 14.2l1.1 1.1M15.3 4.7l-1.1 1.1M5.8 14.2l-1.1 1.1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          <svg class="icon-dark" viewBox="0 0 20 20" fill="none"><path d="M16.2 12.6A6.8 6.8 0 0 1 7.4 3.8a6.8 6.8 0 1 0 8.8 8.8Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        </button>
         <button class="btn btn-icon" id="btnFullscreen" title="全屏 (F)" aria-label="全屏">
           <svg viewBox="0 0 20 20" fill="none"><path d="M7 3H4a1 1 0 0 0-1 1v3M13 3h3a1 1 0 0 1 1 1v3M16 13v3a1 1 0 0 1-1 1h-3M4 13v3a1 1 0 0 0 1 1h3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
         </button>
@@ -251,6 +269,7 @@
         <div><kbd>Ctrl + Z</kbd><span>撤销（Shift+Z 重做）</span></div>
         <div><kbd>F</kbd><span>全屏切换</span></div>
         <div><kbd>T</kbd><span>显示 / 隐藏控制面板</span></div>
+        <div><kbd>M</kbd><span>切换主题（跟随系统 / 浅色 / 深色）</span></div>
         <div><kbd>Shift + R</kbd><span>重置全部参数</span></div>
         <div><kbd>Esc</kbd><span>关闭弹窗</span></div>
       </div>

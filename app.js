@@ -717,6 +717,7 @@
     if (mod && k === 'z') { e.preventDefault(); e.shiftKey ? redo() : undo(); return; }
     if (mod && k === 'y') { e.preventDefault(); redo(); return; }
     if (mod) return;
+    if (k === 'm') { e.preventDefault(); cycleTheme(); return; }
     if (!curItem()) return;
 
     switch (e.key) {
@@ -751,8 +752,37 @@
     }, 120);
   });
 
+  /* ---------- 主题（默认跟随系统） ---------- */
+  const THEME_KEY = 'lumalens-theme-mode';
+  const themeMedia = window.matchMedia('(prefers-color-scheme: dark)');
+  let themeMode = document.documentElement.dataset.themeMode || 'auto';
+
+  function applyTheme() {
+    const effective = themeMode === 'auto' ? (themeMedia.matches ? 'dark' : 'light') : themeMode;
+    document.documentElement.dataset.theme = effective;
+    document.documentElement.dataset.themeMode = themeMode;
+    const label = { auto: '跟随系统', light: '浅色', dark: '深色' }[themeMode];
+    $('#btnTheme').title = `主题：${label}（当前${effective === 'dark' ? '深色' : '浅色'}）`;
+  }
+
+  function cycleTheme() {
+    themeMode = themeMode === 'auto' ? 'light' : themeMode === 'light' ? 'dark' : 'auto';
+    try { localStorage.setItem(THEME_KEY, themeMode); } catch (_) {}
+    applyTheme();
+    showToast(`主题：${{ auto: '跟随系统', light: '浅色', dark: '深色' }[themeMode]}`);
+  }
+
+  function initTheme() {
+    $('#btnTheme').addEventListener('click', cycleTheme);
+    const onSystemChange = () => { if (themeMode === 'auto') applyTheme(); };
+    if (themeMedia.addEventListener) themeMedia.addEventListener('change', onSystemChange);
+    else if (themeMedia.addListener) themeMedia.addListener(onSystemChange);
+    applyTheme();
+  }
+
   /* ---------- 初始化 ---------- */
   function init() {
+    initTheme();
     buildFilterControls();
     buildPresets();
     $$('input[type="range"]').forEach(updateRangeFill);
