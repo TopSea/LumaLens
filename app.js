@@ -762,7 +762,7 @@
     }
 
     $$('.btn-plugin, .plugin-download').forEach((a) => {
-      a.addEventListener('click', () => showToast('正在打开 Pick 插件发布页'));
+      a.addEventListener('click', () => showToast('正在下载 Pick 插件 ZIP'));
     });
 
     const sample = new Image();
