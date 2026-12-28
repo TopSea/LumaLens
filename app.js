@@ -782,9 +782,10 @@
 
   /* ---------- Pick 插件：自动跟随 GitHub Latest Release ---------- */
   const PICK_REPO = 'TopSea/Pick';
-  const PICK_FALLBACK_TAG = 'v1.1.1';
   const PICK_CACHE_KEY = 'lumalens-pick-latest';
-  const PICK_CACHE_TTL = 6 * 3600 * 1000;
+  const PICK_REFRESH_GAP = 60 * 1000;
+  let pickLastFetch = 0;
+  let pickFetching = false;
 
   function applyPickRelease(tag, assets) {
     if (!tag || typeof tag !== 'string') return;
@@ -812,23 +813,14 @@
     }
   }
 
-  function initPickRelease() {
-    let cached = null;
-    try {
-      const raw = localStorage.getItem(PICK_CACHE_KEY);
-      if (raw) {
-        cached = JSON.parse(raw);
-        if (cached && Date.now() - cached.ts < PICK_CACHE_TTL && cached.tag) {
-          applyPickRelease(cached.tag, cached.assets);
-          return;
-        }
-      }
-    } catch (_) {}
-
+  function fetchPickLatest() {
+    if (pickFetching) return;
+    pickFetching = true;
     const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
     const timer = setTimeout(() => controller && controller.abort(), 6000);
     fetch(`https://api.github.com/repos/${PICK_REPO}/releases/latest`, {
       headers: { Accept: 'application/vnd.github+json' },
+      cache: 'no-cache',
       signal: controller ? controller.signal : undefined
     })
       .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
@@ -839,8 +831,26 @@
         applyPickRelease(tag, assets);
         try { localStorage.setItem(PICK_CACHE_KEY, JSON.stringify({ tag, assets, ts: Date.now() })); } catch (_) {}
       })
-      .catch(() => {}) // 网络受限时保留静态兜底版本
-      .finally(() => clearTimeout(timer));
+      .catch(() => {}) // 网络受限时保留缓存 / 静态兜底版本
+      .finally(() => {
+        clearTimeout(timer);
+        pickLastFetch = Date.now();
+        pickFetching = false;
+      });
+  }
+
+  function initPickRelease() {
+    // 缓存仅用于即时显示，随后始终尝试拉取真正的 Latest Release
+    try {
+      const cached = JSON.parse(localStorage.getItem(PICK_CACHE_KEY) || 'null');
+      if (cached && cached.tag) applyPickRelease(cached.tag, cached.assets);
+    } catch (_) {}
+    fetchPickLatest();
+    const refreshIfStale = () => {
+      if (document.visibilityState === 'visible' && Date.now() - pickLastFetch > PICK_REFRESH_GAP) fetchPickLatest();
+    };
+    document.addEventListener('visibilitychange', refreshIfStale);
+    window.addEventListener('focus', refreshIfStale);
   }
 
   /* ---------- 初始化 ---------- */
@@ -870,7 +880,7 @@
       if (remote && /^https?:\/\//i.test(remote)) loadUrl(remote, true);
     };
     sample.onerror = () => showToast('示例图片载入失败，请拖入本地图片');
-    sample.src = 'assets/sample.svg?v=20261228';
+    sample.src = 'assets/sample.svg?v=20261228b';
   }
 
   init();
