@@ -780,12 +780,76 @@
     applyTheme();
   }
 
+  /* ---------- Pick 插件：自动跟随 GitHub Latest Release ---------- */
+  const PICK_REPO = 'TopSea/Pick';
+  const PICK_FALLBACK_TAG = 'v1.1.1';
+  const PICK_CACHE_KEY = 'lumalens-pick-latest';
+  const PICK_CACHE_TTL = 6 * 3600 * 1000;
+
+  function applyPickRelease(tag, assets) {
+    if (!tag || typeof tag !== 'string') return;
+    const zip = Array.isArray(assets) && assets.find((a) => /\.zip$/i.test(a.name || ''));
+    const url = zip && zip.browser_download_url
+      ? zip.browser_download_url
+      : `https://github.com/${PICK_REPO}/archive/refs/tags/${encodeURIComponent(tag)}.zip`;
+    const filename = zip ? zip.name : `Pick-${tag}.zip`;
+    const ver = $('#pluginVer');
+    if (ver) ver.textContent = tag;
+    const barBtn = $('#btnPlugin');
+    if (barBtn) {
+      barBtn.href = url;
+      barBtn.download = filename;
+      barBtn.title = `直接下载 Pick 插件最新版 ${tag} ZIP`;
+    }
+    const cardBtn = $('#pluginDownload');
+    if (cardBtn) { cardBtn.href = url; cardBtn.download = filename; }
+    const icon = $('#pluginIcon');
+    if (icon) {
+      const iconUrl = `https://raw.githubusercontent.com/${PICK_REPO}/${encodeURIComponent(tag)}/icons/icon128.png`;
+      const probe = new Image();
+      probe.onload = () => { icon.src = iconUrl; };
+      probe.src = iconUrl;
+    }
+  }
+
+  function initPickRelease() {
+    let cached = null;
+    try {
+      const raw = localStorage.getItem(PICK_CACHE_KEY);
+      if (raw) {
+        cached = JSON.parse(raw);
+        if (cached && Date.now() - cached.ts < PICK_CACHE_TTL && cached.tag) {
+          applyPickRelease(cached.tag, cached.assets);
+          return;
+        }
+      }
+    } catch (_) {}
+
+    const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    const timer = setTimeout(() => controller && controller.abort(), 6000);
+    fetch(`https://api.github.com/repos/${PICK_REPO}/releases/latest`, {
+      headers: { Accept: 'application/vnd.github+json' },
+      signal: controller ? controller.signal : undefined
+    })
+      .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then((data) => {
+        const tag = data && data.tag_name;
+        const assets = data && data.assets;
+        if (!tag) return;
+        applyPickRelease(tag, assets);
+        try { localStorage.setItem(PICK_CACHE_KEY, JSON.stringify({ tag, assets, ts: Date.now() })); } catch (_) {}
+      })
+      .catch(() => {}) // 网络受限时保留静态兜底版本
+      .finally(() => clearTimeout(timer));
+  }
+
   /* ---------- 初始化 ---------- */
   function init() {
     window.__lumalensReady = true;
     const loadErr = document.getElementById('loadError');
     if (loadErr) loadErr.hidden = true;
     initTheme();
+    initPickRelease();
     buildFilterControls();
     buildPresets();
     $$('input[type="range"]').forEach(updateRangeFill);
@@ -806,7 +870,7 @@
       if (remote && /^https?:\/\//i.test(remote)) loadUrl(remote, true);
     };
     sample.onerror = () => showToast('示例图片载入失败，请拖入本地图片');
-    sample.src = 'assets/sample.svg?v=20261226b';
+    sample.src = 'assets/sample.svg?v=20261228';
   }
 
   init();
